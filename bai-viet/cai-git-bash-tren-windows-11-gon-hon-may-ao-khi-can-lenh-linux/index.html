@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cài Git Bash trên Windows 11 gọn hơn máy ảo khi cần lệnh Linux</title>
+<meta name="description" content="Trên Windows 11, Git Bash mang các lệnh Linux quen thuộc như `ls`, `grep` hay `ssh-keygen` vào môi trường dòng lệnh mà không cần dựng máy ảo nặng nề, đổi...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/cai-git-bash-tren-windows-11-gon-hon-may-ao-khi-can-lenh-linux/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cài Git Bash trên Windows 11 gọn hơn máy ảo khi cần lệnh Linux">
+<meta property="og:description" content="Trên Windows 11, Git Bash mang các lệnh Linux quen thuộc như `ls`, `grep` hay `ssh-keygen` vào môi trường dòng lệnh mà không cần dựng máy ảo nặng nề, đổi...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/cai-git-bash-tren-windows-11-gon-hon-may-ao-khi-can-lenh-linux/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cài Git Bash trên Windows 11 gọn hơn máy ảo khi cần lệnh Linux", "description": "Trên Windows 11, Git Bash mang các lệnh Linux quen thuộc như `ls`, `grep` hay `ssh-keygen` vào môi trường dòng lệnh mà không cần dựng máy ảo nặng nề, đổi...", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/cai-git-bash-tren-windows-11-gon-hon-may-ao-khi-can-lenh-linux/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Kết nối</span></p>
+<article>
+
+
+
+
+
+<h1>Cài Git Bash trên Windows 11 gọn hơn máy ảo khi cần lệnh Linux</h1>
+<p>Trên Windows 11, Git Bash mang các lệnh Linux quen thuộc như `ls`, `grep` hay `ssh-keygen` vào môi trường dòng lệnh mà không cần dựng máy ảo nặng nề, đổi lại bạn phải chọn đúng kiến trúc bộ cài và chấp nhận một số giới hạn nếu dùng bản Portable. Thành phần này đi kèm sẵn trong bộ cài Git for Windows 2.56.1, giúp lập trình viên thao tác Git và tạo khóa SSH kết nối GitHub ngay trên cửa sổ MinTTY.</p>
+<h2 id="lop-tuong-thich-msys2-va-nen-tang-ucrt64">Lớp tương thích MSYS2 và nền tảng UCRT64</h2>
+<p>Git for Windows đóng gói Bash, curl, Perl cùng lớp tương thích MSYS2 để chạy công cụ kiểu Unix dưới dạng chương trình Windows gốc. Từ phiên bản 2.56.0, dự án chuyển nền tảng nội bộ từ MINGW64 sang UCRT64 và cam kết giữ ổn định đường dẫn `/cmd/git.exe` cho các script gọi Git từ bên ngoài.</p>
+<p>Nhờ tệp `make-file-list.sh` tích hợp sẵn các gói như `coreutils`, `findutils`, `grep`, `sed`, `nano`, `vim`, `OpenSSH` và `Git LFS`, cửa sổ Git Bash đáp ứng đủ tác vụ quản lý mã nguồn và tạo khóa `ssh-keygen -t ed25519` mà không cần cài thêm trình giả lập rời. Nếu muốn đối chiếu quy trình cấu hình chi tiết từng bước, bạn có thể xem thêm tại <a href="https://technologyspot.vn/git-bash-tai-cai-dat-ket-noi-github-windows/"><strong>TechnologySpot</strong></a> để kiểm tra lại các tùy chọn PATH khi cài đặt.</p>
+<h2 id="kien-truc-bo-cai-x64-arm64-va-ban-portable">Kiến trúc bộ cài x64, ARM64 và bản Portable</h2>
+<p>Phiên bản 2.56.1 phát hành ngày 10/11/2026 trên `git-scm.com` tách riêng hai bộ cài cho hai kiến trúc phần cứng phổ biến trên laptop Windows 11:</p>
+<ul>
+<li><strong>Laptop chip Intel hoặc AMD</strong>: chọn bản `Git-2.56.1-64-bit.exe` (x64 Setup).</li>
+<li><strong>Laptop chip Snapdragon X chạy Windows on ARM</strong>: chọn bản `Git-2.56.1-arm64.exe` (ARM64 Setup).</li>
+<li><strong>Nhu cầu không cài đặt vào hệ thống</strong>: dùng bản Portable `PortableGit-2.56.1-64-bit.7z.exe` tự giải nén để chạy `git-bash.exe` trực tiếp từ thư mục riêng hoặc USB.</li>
+</ul>
+<p>Nhược điểm thực tế của bản Portable là menu chuột phải trong File Explorer sẽ không có tùy chọn <strong>Open Git Bash here</strong>, buộc người dùng phải mở thủ công từ thư mục giải nén. Ngoài ra, kể từ bản 2.56.0, dự án đã ngừng hỗ trợ Windows 8.1 theo MSYS2, còn bộ cài 32-bit đã dừng ở mốc 2.48.1.</p>
+<h2 id="trinh-quan-ly-goi-dong-lenh-va-rui-ro-lech-phien-ban">Trình quản lý gói dòng lệnh và rủi ro lệch phiên bản</h2>
+<p>Khi thiết lập laptop mới hàng loạt, nhiều người dùng chọn cài nhanh qua `winget install --id Git.Git -e --source winget` hoặc `choco install git`. Tuy nhiên, gói `Git.Git` trên winget và gói trên Chocolatey không do dự án Git for Windows trực tiếp duy trì nên có thể bị chậm nhịp so với bản phát hành chính thức.</p>
+<p>Trang FAQ của dự án khuyến cáo nâng cấp lên 2.56.1 vì các bản gần đây vá lỗ hổng cho phép thực thi mã từ xa khi clone đệ quy repository chứa submodule độc hại. Do đó, với môi trường làm việc cần bám sát bản vá bảo mật, tải trực tiếp bộ cài từ `git-scm.com` hoặc trang phát hành GitHub của dự án vẫn an toàn hơn.</p>
+<h2 id="checklist-kiem-tra-nhanh-sau-khi-cai-dat">Checklist kiểm tra nhanh sau khi cài đặt</h2>
+<p>Sau khi hoàn tất cài đặt và giữ tùy chọn PATH Recommended, bạn nên mở Git Bash từ menu Start và chạy thử ba bước kiểm tra:</p>
+<ul>
+<li>Gõ `git --version` để xác nhận kết quả trả về khớp `git version 2.56.1.windows.1`.</li>
+<li>Thử lệnh `ls` hoặc `grep --help` để chắc chắn các gói `coreutils` hoạt động bình thường trên terminal MinTTY.</li>
+<li>Kiểm tra sự hiện diện của `ssh-keygen` nếu bạn chuẩn bị tạo khóa ed25519 để xác thực với GitHub.</li>
+</ul>
+<p>Chọn bản cài đặt đầy đủ để có menu chuột phải tiện thao tác hay dùng `winget` cho nhanh gọn nhưng chấp nhận nguy cơ lệch phiên bản vá lỗi là điểm bạn cần tự cân đối theo thói quen sử dụng máy.</p>
+<p class="gia">Đăng ngày 29/11/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../vrm-throttlestop-fan-control-doc-nguyen-nhan-cpu-laptop-tut-xung/">VRM, ThrottleStop và Fan Control - đọc nguyên nhân CPU laptop tụt xung</a></li>
+<li><a href="../mo-hinh-ai-nho-saluki-27b-granite-4-2-doc-thong-so-truoc-khi-tai/">Mô hình AI nhỏ Saluki 27B và Granite 4.2 - đọc thông số trước khi tải</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
