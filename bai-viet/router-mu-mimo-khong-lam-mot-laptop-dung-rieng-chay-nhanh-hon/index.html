@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Router MU-MIMO không làm một laptop đứng riêng chạy nhanh hơn</title>
+<meta name="description" content="Nhiều người nâng cấp router hỗ trợ MU-MIMO rồi thắc mắc vì sao tốc độ tải trên chiếc laptop dùng một mình vẫn không đổi. Điều ít ai để ý là cơ chế này...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/router-mu-mimo-khong-lam-mot-laptop-dung-rieng-chay-nhanh-hon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Router MU-MIMO không làm một laptop đứng riêng chạy nhanh hơn">
+<meta property="og:description" content="Nhiều người nâng cấp router hỗ trợ MU-MIMO rồi thắc mắc vì sao tốc độ tải trên chiếc laptop dùng một mình vẫn không đổi. Điều ít ai để ý là cơ chế này...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/router-mu-mimo-khong-lam-mot-laptop-dung-rieng-chay-nhanh-hon/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Router MU-MIMO không làm một laptop đứng riêng chạy nhanh hơn", "description": "Nhiều người nâng cấp router hỗ trợ MU-MIMO rồi thắc mắc vì sao tốc độ tải trên chiếc laptop dùng một mình vẫn không đổi. Điều ít ai để ý là cơ chế này...", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/router-mu-mimo-khong-lam-mot-laptop-dung-rieng-chay-nhanh-hon/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Kết nối</span></p>
+<article>
+
+
+
+
+
+<h1>Router MU-MIMO không làm một laptop đứng riêng chạy nhanh hơn</h1>
+<p>Nhiều người nâng cấp router hỗ trợ MU-MIMO rồi thắc mắc vì sao tốc độ tải trên chiếc laptop dùng một mình vẫn không đổi. Điều ít ai để ý là cơ chế này không sinh ra để tăng băng thông cho từng máy đơn lẻ. <strong>MU-MIMO</strong> (Multi-User Multiple-Input Multiple-Output) là kỹ thuật tách luồng không gian để router phát dữ liệu đồng thời tới nhiều thiết bị, khác với <strong>SU-MIMO</strong> chỉ phục vụ lần lượt từng máy theo lát cắt thời gian và <strong>OFDMA</strong> chia nhỏ kênh theo tần số.</p>
+<p>Trên laptop Windows, bạn có thể kiểm tra nhanh card Wi-Fi đang hỗ trợ chuẩn nào bằng lệnh `netsh wlan show drivers` trong Command Prompt. Việc hiểu rõ giới hạn của chuẩn Wi-Fi và số anten giúp bạn tránh lãng phí khi nâng cấp mạng cho từng tác vụ cụ thể.</p>
+<h2 id="hop-truc-tuyen-va-xem-video-khi-nha-dong-thiet-bi">Họp trực tuyến và xem video khi nhà đông thiết bị</h2>
+<p>Khi trong phòng có vài laptop họp trực tuyến, một TV phát video và nhiều điện thoại cùng truy cập, router dùng SU-MIMO buộc phải dồn toàn bộ luồng không gian cho từng thiết bị rồi xoay vòng theo thời gian. Độ trễ vì thế tăng lên theo số máy đang hoạt động.</p>
+<p>Với MU-MIMO, router dùng nhiều anten để định hướng tín hiệu, tách các luồng dữ liệu theo không gian để gửi song song tới laptop và điện thoại trong cùng một lượt phát. Tài liệu thiết kế Wi-Fi 6 của HPE Aruba ghi nhận ngay cả thiết bị chỉ có một luồng, thông lượng ở chế độ đa thiết bị vẫn có thể gấp đôi chế độ phục vụ đơn lẻ. Phần cứng quyết định ở đây là cấu hình anten của cả router lẫn card mạng, phổ biến trên laptop là dạng <strong>2x2</strong> (hai chuỗi phát, hai chuỗi thu) hoặc <strong>4x4</strong> trên router để chia đủ làn cho nhiều máy.</p>
+<p>Nhược điểm thực tế của cơ chế này là nó không làm một laptop đứng riêng trong mạng nhanh hơn. Lợi ích chỉ xuất hiện khi có nhiều thiết bị cùng lúc đòi dữ liệu để router gom thành nhóm phát song song.</p>
+<h2 id="day-tep-len-dam-may-tu-nhieu-laptop-cung-luc">Đẩy tệp lên đám mây từ nhiều laptop cùng lúc</h2>
+<p>Nếu tác vụ chính là gửi tệp nặng lên đám mây từ nhiều máy trong văn phòng, thế hệ chuẩn Wi-Fi sẽ là nút thắt lớn nhất. Ở <strong>Wi-Fi 5 (802.11ac)</strong>, MU-MIMO chỉ hoạt động trên băng tần 5 GHz, chỉ hỗ trợ chiều xuống (router gửi về thiết bị) và gom tối đa 4 thiết bị. Nghĩa là khi nhiều laptop cùng tải lên, chúng vẫn phải xếp hàng.</p>
+<p>Sang <strong>Wi-Fi 6 / 6E (802.11ax)</strong>, chuẩn này mở rộng MU-MIMO cho cả chiều xuống lẫn chiều lên với cấu hình tối đa 8x8, nâng nhóm phục vụ song song lên 8 thiết bị và đạt tốc độ lý thuyết 2.402 Mbps trên card laptop 2x2 ở kênh 160 MHz. Lên <strong>Wi-Fi 7 (802.11be)</strong>, hệ thống kế thừa cơ chế hai chiều, mở rộng kênh lên 320 MHz cùng điều chế 4096-QAM và Multi-Link Operation (MLO), đưa tốc độ lý thuyết card 2x2 lên 5.760 Mbps theo tính toán của Intel. Cách phân biệt chi tiết giữa các thế hệ chuẩn này và OFDMA được hệ thống lại trong ghi chú kỹ thuật của <a href="https://technologyspot.vn/mu-mimo-la-gi-khac-su-mimo-ofdma-cach-kiem-tra/"><strong>TechnologySpot</strong></a> để người dùng dễ đối chiếu trước khi chọn thiết bị.</p>
+<h2 id="kiem-tra-card-wi-fi-tren-laptop-truoc-khi-nang-cap-mang">Kiểm tra card Wi-Fi trên laptop trước khi nâng cấp mạng</h2>
+<p>Muốn tận dụng được router đời mới, card mạng bên trong laptop phải tương thích cùng chuẩn. Bạn có thể kiểm tra nhanh theo các bước sau:</p>
+<ul>
+<li>Mở Command Prompt trên Windows và chạy lệnh `netsh wlan show drivers`.</li>
+<li>Tìm dòng `Radio types supported` để xem card đang dừng ở `802.11ac` (Wi-Fi 5), `802.11ax` (Wi-Fi 6/6E) hay `802.11be` (Wi-Fi 7).</li>
+<li>Kiểm tra thông số kỹ thuật của mã card (ví dụ dòng 2x2) để biết số luồng không gian tối đa máy xử lý được.</li>
+</ul>
+<p>Nếu card laptop chỉ dừng ở Wi-Fi 5, việc mua router Wi-Fi 6 hay Wi-Fi 7 sẽ không giải quyết được tình trạng nghẽn khi nhiều máy cùng tải lên. Quay lại tình huống chiếc laptop dùng một mình ở đầu bài: thay vì kỳ vọng vào MU-MIMO, người dùng đơn lẻ nên ưu tiên độ rộng kênh (80 MHz, 160 MHz hoặc 320 MHz) và chuẩn điều chế mới hơn để tăng tốc độ thực tế.</p>
+<p class="gia">Đăng ngày 30/11/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../vrm-throttlestop-fan-control-doc-nguyen-nhan-cpu-laptop-tut-xung/">VRM, ThrottleStop và Fan Control - đọc nguyên nhân CPU laptop tụt xung</a></li>
+<li><a href="../mo-hinh-ai-nho-saluki-27b-granite-4-2-doc-thong-so-truoc-khi-tai/">Mô hình AI nhỏ Saluki 27B và Granite 4.2 - đọc thông số trước khi tải</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
