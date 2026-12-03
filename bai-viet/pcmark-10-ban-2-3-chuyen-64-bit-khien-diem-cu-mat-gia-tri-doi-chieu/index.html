@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCMark 10 bản 2.3 chuyển 64-bit khiến điểm cũ mất giá trị đối chiếu</title>
+<meta name="description" content="Từ bản 2.3.2909 phát hành ngày 08/12/2025, UL đã chuyển toàn bộ ứng dụng đóng gói sẵn trong PCMark 10 từ 32-bit sang 64-bit, đồng thời nâng cấp lên...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/pcmark-10-ban-2-3-chuyen-64-bit-khien-diem-cu-mat-gia-tri-doi-chieu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="PCMark 10 bản 2.3 chuyển 64-bit khiến điểm cũ mất giá trị đối chiếu">
+<meta property="og:description" content="Từ bản 2.3.2909 phát hành ngày 08/12/2025, UL đã chuyển toàn bộ ứng dụng đóng gói sẵn trong PCMark 10 từ 32-bit sang 64-bit, đồng thời nâng cấp lên...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/pcmark-10-ban-2-3-chuyen-64-bit-khien-diem-cu-mat-gia-tri-doi-chieu/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PCMark 10 bản 2.3 chuyển 64-bit khiến điểm cũ mất giá trị đối chiếu", "description": "Từ bản 2.3.2909 phát hành ngày 08/12/2025, UL đã chuyển toàn bộ ứng dụng đóng gói sẵn trong PCMark 10 từ 32-bit sang 64-bit, đồng thời nâng cấp lên...", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/pcmark-10-ban-2-3-chuyen-64-bit-khien-diem-cu-mat-gia-tri-doi-chieu/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Kết nối</span></p>
+<article>
+
+
+
+
+
+<h1>PCMark 10 bản 2.3 chuyển 64-bit khiến điểm cũ mất giá trị đối chiếu</h1>
+<p>Từ bản 2.3.2909 phát hành ngày 08/12/2025, UL đã chuyển toàn bộ ứng dụng đóng gói sẵn trong <strong>PCMark 10</strong> từ 32-bit sang 64-bit, đồng thời nâng cấp lên LibreOffice 25.8.2.2, Chromium 142, Firefox 143 và GIMP 3.0.4 để tương thích với GPU NVIDIA dòng 50 chạy driver 580 trở lên. Thay đổi kiến trúc này giải quyết bài toán tương thích phần cứng mới, nhưng kéo theo hệ quả trực tiếp: điểm số đo từ bản 2.3 không còn đặt cạnh kết quả của bản 2.2 trở về trước được nữa.</p>
+<p>Với người cần tải bản chuẩn để đo hiệu năng văn phòng thực tế, công cụ này hiện có mặt trên Steam với bản Basic miễn phí, bản Advanced giá 385.000 đồng, hoặc tải trực tiếp từ trang của UL (phiên bản hiện hành là 2.3.2912). Để phép đo cho ra con số lặp lại được, máy cần đặt tỷ lệ hiển thị (scale) ở mức 100%, chờ 15 phút sau khi khởi động để hệ thống ổn định tiến trình nền, bỏ qua kết quả lượt đầu tiên và chạy lặp lại ít nhất ba lần.</p>
+<h2 id="khac-biet-giua-the-he-2-3-va-ban-2-2-tro-ve-truoc">Khác biệt giữa thế hệ 2.3 và bản 2.2 trở về trước</h2>
+<p>Điểm cốt lõi của đợt nâng cấp lên 64-bit nằm ở cách phần mềm phản ánh năng lực phần cứng hiện đại. Khi các ứng dụng văn phòng thực tế đều đã chuyển sang môi trường 64-bit, việc giữ nhân đo 32-bit ở bản cũ khiến bộ nhớ đệm và tập lệnh không còn khớp với kịch bản sử dụng hằng ngày.</p>
+<p>Tuy nhiên, sự đứt gãy dữ liệu chỉ áp dụng cho bài đo chính, bản Express, bản Extended và kịch bản pin Modern Office. Các bài Applications, bài đo ổ lưu trữ và bốn kịch bản pin còn lại vẫn giữ nguyên cách tính để đối chiếu với kết quả cũ. Khi tham khảo các bảng xếp hạng trên mạng hoặc đối chiếu số liệu từ <a href="https://technologyspot.vn/pcmark-10-cach-tai-va-do-hieu-nang-van-phong/"><strong>technologyspot.vn</strong></a>, người đọc cần kiểm tra kỹ số phiên bản in trong mục System information trước khi kết luận một chiếc laptop đời 2025 hay 2026 mạnh hơn máy đời trước.</p>
+<h2 id="vi-sao-pcmark-10-phan-anh-sat-tac-vu-van-phong-hon-benchmark-cpu-thuan">Vì sao PCMark 10 phản ánh sát tác vụ văn phòng hơn benchmark CPU thuần</h2>
+<p>Khác với các công cụ ép CPU chạy phép tính lặp liên tục, PCMark 10 quy đổi thời gian phản hồi của chuỗi ứng dụng thật thành điểm số. Khi máy mở tài liệu, tính bảng tính hay gọi video, độ trễ không chỉ đến từ xung nhịp hay số nhân CPU mà còn phụ thuộc vào GPU tích hợp, băng thông RAM, tốc độ SSD và cách Windows phân bổ tài nguyên.</p>
+<p>Cấu trúc bài đo chính chia làm ba nhóm rõ ràng:</p>
+<ul>
+<li><strong>Essentials</strong>: đo độ mượt hằng ngày qua App Start-up (khởi động nóng 5 lần và nguội 5 lần với Chromium, Firefox, LibreOffice Writer, GIMP), Web Browsing (tải trang có mô hình 3D, bản đồ, video H.264/VP9) và Video Conferencing (gọi 1-1 ở 1280 × 720, gọi nhóm 4 người ở 1920 × 1080, nhận diện khuôn mặt OpenCV).</li>
+<li><strong>Productivity</strong>: dùng LibreOffice Writer và Calc để đo thời gian mở, chép, dán, chèn ảnh và tính lại các bảng tính phức tạp như thiết kế công trình hay mô phỏng Monte Carlo có dùng OpenCL trên GPU.</li>
+<li><strong>Digital Content Creation</strong>: kiểm tra chỉnh ảnh RAW qua ImageMagick, dựng video qua Media Foundation và kết xuất 3D.</li>
+</ul>
+<h2 id="quy-trinh-kiem-tra-nhanh-truoc-khi-chot-diem-so">Quy trình kiểm tra nhanh trước khi chốt điểm số</h2>
+<p>Để tránh sai lệch do môi trường thử nghiệm, cần kiểm soát chặt bốn yếu tố trước khi bấm chạy:</p>
+<ul>
+<li>Xác nhận đúng phiên bản 2.3.x trong System information nếu muốn so sánh với laptop đời mới.</li>
+<li>Đưa scale màn hình về 100% để tránh GPU phải xử lý thêm bước co giãn giao diện.</li>
+<li>Chờ đủ 15 phút sau khi bật máy nhằm loại bỏ nhiễu từ các dịch vụ khởi động cùng Windows.</li>
+<li>Luôn bỏ lượt chạy đầu tiên và lấy trung bình từ ít nhất ba lượt kế tiếp.</li>
+</ul>
+<p>Nhược điểm lớn nhất của PCMark 10 hiện nay là việc UL đã giới thiệu bộ Procyon làm thế hệ kế nhiệm và chỉ còn duy trì hỗ trợ cơ bản cho công cụ cũ, dù hãng cam kết báo trước ít nhất 12 tháng trước khi ngừng hỗ trợ chính thức. Cách sống chung hợp lý là vẫn dùng PCMark 10 bản 2.3 cho các bài đối chiếu văn phòng phổ thông trên Windows, đồng thời luôn ghi chú rõ số phiên bản đi kèm điểm số để dữ liệu không bị mất giá trị khi chuyển giao sang các bộ benchmark mới hơn.</p>
+<p class="gia">Đăng ngày 03/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../vrm-throttlestop-fan-control-doc-nguyen-nhan-cpu-laptop-tut-xung/">VRM, ThrottleStop và Fan Control - đọc nguyên nhân CPU laptop tụt xung</a></li>
+<li><a href="../mo-hinh-ai-nho-saluki-27b-granite-4-2-doc-thong-so-truoc-khi-tai/">Mô hình AI nhỏ Saluki 27B và Granite 4.2 - đọc thông số trước khi tải</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
