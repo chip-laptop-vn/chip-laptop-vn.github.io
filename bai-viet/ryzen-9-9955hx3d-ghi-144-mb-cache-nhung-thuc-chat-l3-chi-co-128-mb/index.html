@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryzen 9 9955HX3D ghi 144 MB cache nhưng thực chất L3 chỉ có 128 MB</title>
+<meta name="description" content="Nhìn vào bảng thông số trên trang bán laptop, nhiều người vẫn tin rằng con số cache tổng càng lớn thì bộ nhớ đệm L3 càng rộng. Thực tế, cách cộng gộp L2...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/ryzen-9-9955hx3d-ghi-144-mb-cache-nhung-thuc-chat-l3-chi-co-128-mb/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ryzen 9 9955HX3D ghi 144 MB cache nhưng thực chất L3 chỉ có 128 MB">
+<meta property="og:description" content="Nhìn vào bảng thông số trên trang bán laptop, nhiều người vẫn tin rằng con số cache tổng càng lớn thì bộ nhớ đệm L3 càng rộng. Thực tế, cách cộng gộp L2...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/ryzen-9-9955hx3d-ghi-144-mb-cache-nhung-thuc-chat-l3-chi-co-128-mb/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Ryzen 9 9955HX3D ghi 144 MB cache nhưng thực chất L3 chỉ có 128 MB", "description": "Nhìn vào bảng thông số trên trang bán laptop, nhiều người vẫn tin rằng con số cache tổng càng lớn thì bộ nhớ đệm L3 càng rộng. Thực tế, cách cộng gộp L2...", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/ryzen-9-9955hx3d-ghi-144-mb-cache-nhung-thuc-chat-l3-chi-co-128-mb/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Kết nối</span></p>
+<article>
+
+
+
+
+
+<h1>Ryzen 9 9955HX3D ghi 144 MB cache nhưng thực chất L3 chỉ có 128 MB</h1>
+<p>Nhìn vào bảng thông số trên trang bán laptop, nhiều người vẫn tin rằng con số cache tổng càng lớn thì bộ nhớ đệm L3 càng rộng. Thực tế, cách cộng gộp L2 và L3 của nhà sản xuất thường tạo ra mức chênh lệch ảo lên tới vài chục MB. Để đọc đúng dung lượng L3, bạn cần tìm đúng các từ khóa <strong>L3</strong>, <strong>Smart Cache</strong> hoặc <strong>LLC</strong> trên tài liệu kỹ thuật thay vì nhìn vào mục Total Cache.</p>
+<p>Bộ nhớ đệm L3 là tầng nhớ tốc độ cao nằm ngay trong bộ xử lý, đóng vai trò điểm trung chuyển cuối cùng trước khi các nhân phải gọi dữ liệu xuống RAM. Trên Windows, bạn có thể tự kiểm tra thông số L3 thực tế của máy qua ba công cụ sẵn có hoặc phổ biến: mở <strong>Task Manager</strong>, dùng phần mềm <strong>CPU-Z</strong>, hoặc chạy lệnh <strong>PowerShell Win32_Processor</strong>.</p>
+<h2 id="cach-hang-ghi-thong-so-va-su-thay-doi-qua-cac-the-he">Cách hãng ghi thông số và sự thay đổi qua các thế hệ</h2>
+<p>Sự khác biệt trong cách công bố dữ liệu giữa AMD và Intel giải thích vì sao cùng một con chip lại xuất hiện hai con số khác nhau. Trong thông cáo ra mắt dòng Ryzen 9000HX, AMD ghi Total Cache của Ryzen 9 9955HX3D là 144 MB và bản 9955HX là 80 MB. Tuy nhiên, trang thông số chính thức lại tách bạch rõ: 9955HX3D có 16 MB L2 và 128 MB L3, còn 9955HX có 16 MB L2 và 64 MB L3. Phép cộng hai tầng này tạo ra con số tổng lớn hơn hẳn thực tế tầng L3.</p>
+<p>Ai muốn đối chiếu thêm góc nhìn khác có thể xem bài tương ứng bên <a href="https://www.reviewlaptop.vn/balo-laptop-kich-thuoc-than-may-day-deo/"><strong>ReviewLaptop</strong></a>.</p>
+<p>Intel đi theo hướng ngược lại khi in trực tiếp dung lượng L3 lên tên gọi. Mẫu Core Ultra 9 275HX đi kèm cụm 36M Cache, tương ứng 36 MB Intel Smart Cache (LLC). Theo Notebookcheck, con chip này còn có thêm 40 MB L2. Nếu cộng gộp cả hai tầng như cách AMD thường làm trong thông cáo, Core Ultra 9 275HX sẽ đạt 76 MB, gấp đôi con số Intel công bố. Việc hiểu rõ bản chất tách tầng này giúp người dùng tránh so sánh khập khiễng giữa một bên ghi tổng và một bên ghi riêng L3, tương tự cách phân tích dữ liệu trên <a href="https://technologyspot.vn/bo-nho-dem-l3-tren-laptop-doc-dung-so-mb/"><strong>technologyspot.vn</strong></a> khi đối chiếu cấu hình laptop.</p>
+<p>Xét theo trục chuyển dịch giữa thế hệ cũ và mới, cuộc đua tăng số nhân đang làm thay đổi mật độ L3 bình quân trên mỗi nhân:</p>
+<ul>
+<li><strong>Nhóm hiệu năng cao (Fire Range vs Arrow Lake HX):</strong> Nhờ lớp 3D V-Cache, Ryzen 9 9955HX3D (16 nhân, TDP 55W) đạt 128 MB L3, tức 8,0 MB mỗi nhân, gấp đôi bản 9955HX (4,0 MB/nhân) và gấp hơn 5 lần Core Ultra 9 275HX (24 nhân, 36 MB L3, đạt 1,5 MB/nhân).</li>
+<li><strong>Nhóm mỏng nhẹ (Arrow Lake H vs Panther Lake):</strong> Core Ultra 7 255H (16 nhân, 24 MB L3) giữ mức 1,5 MB/nhân, còn Core Ultra 5 225H (14 nhân, 18 MB L3) đạt 1,29 MB/nhân. Sang thế hệ mới hơn là Panther Lake với Core Ultra X9 388H (TDP 25W), Intel tăng số nhân lên 16 nhưng giữ nguyên L3 ở mức 18 MB, khiến mật độ L3 giảm xuống còn 1,13 MB/nhân.</li>
+<li><strong>Nhóm Krackan Point:</strong> Ryzen AI 5 340 dù chỉ có 6 nhân vẫn giữ 16 MB L3 như bản Ryzen AI 7 350 (8 nhân), đưa mức bình quân lên 2,67 MB/nhân so với 2,0 MB/nhân.</li>
+</ul>
+<h2 id="nhuoc-diem-cua-phep-chia-l3-va-nguyen-tac-kiem-tra-khi-mua">Nhược điểm của phép chia L3 và nguyên tắc kiểm tra khi mua</h2>
+<p>Dù phép chia L3 cho tổng số nhân giúp hình dung độ rộng vùng đệm chung, đây vẫn chỉ là phép tính số học thuần túy, không phải thước đo hiệu năng trực tiếp. Các nhân tiết kiệm điện (nhân E của Intel) hay nhân tối ưu diện tích (Zen 5c của AMD) có kích thước nhỏ và xung nhịp thấp hơn nhân chính, nên nhu cầu truy xuất dữ liệu của chúng không giống nhau. Nếu chỉ nhìn vào con số bình quân mỗi nhân để đánh giá sức mạnh, bạn sẽ bỏ qua sự khác biệt về kiến trúc nhân.</p>
+<p>Khi chọn mua laptop, hãy áp dụng nguyên tắc kiểm tra nhanh: ưu tiên đối chiếu đúng dòng L3/Smart Cache từ trang chủ Intel hoặc AMD, sau đó mới xét đến hậu tố chip. Các dòng HX (như 275HX với 36 MB L3) thường có vùng đệm lớn hơn dòng H cùng thế hệ (như 255H với 24 MB L3) để phục vụ tác vụ nặng.</p>
+<p>Trước khi chốt máy hoặc cài đặt hệ thống, bạn nên mở sẵn Task Manager hoặc chạy nhanh lệnh PowerShell Win32_Processor ngay tại quầy để xác nhận dung lượng L3 hiển thị khớp với cấu hình công bố, tránh nhầm lẫn với các phiên bản cắt giảm hoặc thông số cộng gộp từ nơi bán.</p>
+<p class="gia">Đăng ngày 04/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../vrm-throttlestop-fan-control-doc-nguyen-nhan-cpu-laptop-tut-xung/">VRM, ThrottleStop và Fan Control - đọc nguyên nhân CPU laptop tụt xung</a></li>
+<li><a href="../mo-hinh-ai-nho-saluki-27b-granite-4-2-doc-thong-so-truoc-khi-tai/">Mô hình AI nhỏ Saluki 27B và Granite 4.2 - đọc thông số trước khi tải</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
