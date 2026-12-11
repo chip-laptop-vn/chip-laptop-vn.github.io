@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NPU đạt 85 TOPS nhưng ứng dụng AI dùng DirectML vẫn dồn tải lên GPU</title>
+<meta name="description" content="Khi bật một công cụ AI cục bộ trên laptop Windows đời mới, nhiều người dễ nhận ra quạt GPU vẫn quay đều trong khi NPU gần như đứng yên. Nguyên nhân trực...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/npu-dat-85-tops-nhung-ung-dung-ai-dung-directml-van-don-tai-len-gpu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="NPU đạt 85 TOPS nhưng ứng dụng AI dùng DirectML vẫn dồn tải lên GPU">
+<meta property="og:description" content="Khi bật một công cụ AI cục bộ trên laptop Windows đời mới, nhiều người dễ nhận ra quạt GPU vẫn quay đều trong khi NPU gần như đứng yên. Nguyên nhân trực...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/npu-dat-85-tops-nhung-ung-dung-ai-dung-directml-van-don-tai-len-gpu/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "NPU đạt 85 TOPS nhưng ứng dụng AI dùng DirectML vẫn dồn tải lên GPU", "description": "Khi bật một công cụ AI cục bộ trên laptop Windows đời mới, nhiều người dễ nhận ra quạt GPU vẫn quay đều trong khi NPU gần như đứng yên. Nguyên nhân trực...", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/npu-dat-85-tops-nhung-ung-dung-ai-dung-directml-van-don-tai-len-gpu/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>AI cục bộ</span></p>
+<article>
+
+
+
+
+
+<h1>NPU đạt 85 TOPS nhưng ứng dụng AI dùng DirectML vẫn dồn tải lên GPU</h1>
+<p>Khi bật một công cụ AI cục bộ trên laptop Windows đời mới, nhiều người dễ nhận ra quạt GPU vẫn quay đều trong khi NPU gần như đứng yên. Nguyên nhân trực tiếp nằm ở <strong>DirectML</strong>, giao diện lập trình học máy của Microsoft được xây dựng trên nền Direct3D 12. Vì toàn bộ tài nguyên và danh sách lệnh của thư viện này đều gắn với kiến trúc Direct3D 12, mọi phép tính đi qua nó đều được gửi thẳng tới bộ xử lý đồ họa.</p>
+<p>Để đẩy tác vụ sang NPU, phần mềm không thể đi qua DirectML mà phải dùng các trình thực thi riêng do từng hãng chip cung cấp như QNN, OpenVINO hay VitisAI, kèm mô hình lượng tử hóa INT8 và hệ điều hành Windows 11 24H2. Trong ONNX Runtime, DirectML chỉ là một execution provider phục vụ tăng tốc qua GPU tương thích DirectX 12, không có đường dẫn tới NPU.</p>
+<h2 id="chay-mo-hinh-ngon-ngu-cuc-bo-voi-int4-va-bai-toan-dong-goi">Chạy mô hình ngôn ngữ cục bộ với INT4 và bài toán đóng gói</h2>
+<p>Ở tác vụ chạy mô hình ngôn ngữ lượng tử hóa cục bộ, phần cứng quyết định là GPU tương thích DirectX 12—từ NVIDIA Kepler (GTX 600), AMD GCN thế hệ đầu (Radeon HD 7000), Intel Haswell HD Graphics hay Qualcomm Adreno 600 trở lên. Từ feature level 6_3 (ứng với DirectML 1.15.0 đến 1.15.4), Microsoft bổ sung kiểu dữ liệu INT4, UINT4 cùng metacommand gộp giải lượng tử INT4 với phép nhân ma trận GEMM và Multihead Attention để tối ưu cho GPU.</p>
+<p>Giới hạn nằm ở cách phân phối thư viện. Bản 1.8.0 đi kèm Windows 11 22H2 là phiên bản cuối cùng được tích hợp sẵn trong hệ điều hành. Các bản từ 1.9.0 đến 1.15.4 chỉ phát hành dưới dạng gói phân phối lại, buộc ứng dụng muốn khai thác INT4 phải tự đóng kèm tệp DLL đúng phiên bản.</p>
+<h2 id="suy-luan-do-thi-onnx-qua-lop-direct3d-12">Suy luận đồ thị ONNX qua lớp Direct3D 12</h2>
+<p>Khi phần mềm AI dùng ONNX Runtime gọi DirectML, trình thực thi này đảm nhận một phần hoặc toàn bộ đồ thị mô hình thông qua các toán tử tăng tốc phần cứng như tích chập, hàm kích hoạt và pooling. Nhờ độ phủ của DirectX 12, nhà phát triển chỉ cần viết một lần để chạy trên nhiều dòng laptop AMD, Intel hay NVIDIA.</p>
+<p>Tuy nhiên, chính lớp trung gian này tạo ra hai nhược điểm thực tế: cơ chế xử lý chạy tuần tự và chưa hỗ trợ các mô hình yêu cầu opset ONNX trên 20. Bên cạnh đó, như bài phân tích trên <a href="https://technologyspot.vn/directml-vi-sao-co-npu-ung-dung-ai-van-chay-gpu/"><strong>TechnologySpot</strong></a> chỉ ra, feature level thực tế lúc chạy có thể khác với phiên bản tệp tiêu đề lúc biên dịch, nên ứng dụng phải chủ động truy vấn mức hỗ trợ của hệ thống thay vì mặc định.</p>
+<h2 id="tac-vu-ai-tren-npu-va-cach-kiem-tra-thuc-te">Tác vụ AI trên NPU và cách kiểm tra thực tế</h2>
+<p>Với những tác vụ được thiết kế cho NPU từ 45 đến 85 TOPS, phần cứng chỉ phát huy đúng vai trò khi phần mềm bỏ qua DirectML để gọi thẳng QNN, OpenVINO hoặc VitisAI. Nếu máy dùng card NVIDIA, nhà phát triển thường chọn lối đi riêng qua CUDA Toolkit thay vì phụ thuộc vào lớp DirectX 12.</p>
+<p>Trước khi kết luận laptop khai thác kém NPU, bạn có thể tự kiểm tra nhanh theo ba nguyên tắc sau:</p>
+<ul>
+<li>Xác nhận phiên bản hệ điều hành đang chạy là Windows 11 24H2 để đáp ứng điều kiện nền cho các trình thực thi NPU.</li>
+<li>Kiểm tra xem ứng dụng AI đang dùng có hỗ trợ mô hình lượng tử hóa INT8 và trình thực thi riêng của hãng chip hay vẫn mặc định chạy qua DirectML.</li>
+<li>Quan sát mức tải giữa GPU và NPU khi chạy thử một tác vụ thực tế để biết luồng tính toán đang dồn về đâu.</li>
+</ul>
+<p>Microsoft hiện đã đưa DirectML vào trạng thái sustained engineering—chỉ duy trì hỗ trợ và sửa lỗi, còn toàn bộ tính năng mới cho ONNX Runtime trên Windows đang được chuyển sang Windows ML. Với người dùng laptop có NPU 45 đến 85 TOPS, hiệu quả thực tế lúc này phụ thuộc vào việc phần mềm bạn dùng đã kịp chuyển khỏi lối đi Direct3D 12 cũ hay chưa.</p>
+<p class="gia">Đăng ngày 11/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../ham-ai-google-sheets-gioi-han-350-o-moi-luot-thi-xu-ly-bang-sao/">Hàm AI Google Sheets giới hạn 350 ô mỗi lượt thì xử lý bảng sao?</a></li>
+<li><a href="../mo-hinh-ai-nho-saluki-27b-granite-4-2-doc-thong-so-truoc-khi-tai/">Mô hình AI nhỏ Saluki 27B và Granite 4.2 - đọc thông số trước khi tải</a></li>
+<li><a href="../adaptive-charging-chi-hieu-qua-neu-gio-cam-sac-cua-ban-deu-dan/">Adaptive Charging chỉ hiệu quả nếu giờ cắm sạc của bạn đều đặn</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
