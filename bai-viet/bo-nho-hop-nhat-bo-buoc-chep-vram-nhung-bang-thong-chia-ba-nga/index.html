@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ nhớ hợp nhất bỏ bước chép VRAM nhưng băng thông chia ba ngả</title>
+<meta name="description" content="Cùng một thanh RAM 32 GB, vì sao GPU tích hợp trên laptop đời mới lại nhận được dung lượng và tốc độ xử lý khác hẳn nhau giữa các hãng? Câu trả lời nằm ở...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/bo-nho-hop-nhat-bo-buoc-chep-vram-nhung-bang-thong-chia-ba-nga/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bộ nhớ hợp nhất bỏ bước chép VRAM nhưng băng thông chia ba ngả">
+<meta property="og:description" content="Cùng một thanh RAM 32 GB, vì sao GPU tích hợp trên laptop đời mới lại nhận được dung lượng và tốc độ xử lý khác hẳn nhau giữa các hãng? Câu trả lời nằm ở...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/bo-nho-hop-nhat-bo-buoc-chep-vram-nhung-bang-thong-chia-ba-nga/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Bộ nhớ hợp nhất bỏ bước chép VRAM nhưng băng thông chia ba ngả", "description": "Cùng một thanh RAM 32 GB, vì sao GPU tích hợp trên laptop đời mới lại nhận được dung lượng và tốc độ xử lý khác hẳn nhau giữa các hãng? Câu trả lời nằm ở...", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/bo-nho-hop-nhat-bo-buoc-chep-vram-nhung-bang-thong-chia-ba-nga/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Nguồn và nhiệt</span></p>
+<article>
+
+
+
+
+
+<h1>Bộ nhớ hợp nhất bỏ bước chép VRAM nhưng băng thông chia ba ngả</h1>
+<p>Cùng một thanh RAM 32 GB, vì sao GPU tích hợp trên laptop đời mới lại nhận được dung lượng và tốc độ xử lý khác hẳn nhau giữa các hãng? Câu trả lời nằm ở <strong>Unified Memory Architecture</strong>, kiến trúc cho phép CPU, GPU và NPU đọc ghi trực tiếp trên một vùng nhớ chung, thay vì bắt dữ liệu phải chép qua lại giữa RAM hệ thống và VRAM rời như thiết kế laptop truyền thống.</p>
+<h2 id="tu-hai-vung-nho-tach-roi-sang-mot-vung-ram-chung">Từ hai vùng nhớ tách rời sang một vùng RAM chung</h2>
+<p>Ở thế hệ laptop dùng card đồ họa rời trước đây, CPU giữ RAM hệ thống còn GPU giữ VRAM riêng. Mỗi khi dựng hình hay chạy tác vụ AI, dữ liệu phải sao chép qua lại giữa hai vùng nhớ này, tạo ra độ trễ và tiêu tốn thêm điện năng. Kiến trúc bộ nhớ hợp nhất mới loại bỏ hoàn toàn bước trung gian đó. Theo tài liệu Direct3D 12 của Microsoft, với GPU dạng này, CPU về mặt kỹ thuật có thể giữ con trỏ tới mọi tài nguyên mà GPU truy cập được.</p>
+<p>Tuy nhiên, bỏ bước sao chép không đồng nghĩa với việc mọi nền tảng đều vận hành giống nhau. Cách lớp hệ điều hành và driver phân bổ vùng nhớ đang tạo ra ba hướng đi khác biệt. Apple để macOS cấp phát động toàn bộ bộ nhớ cho mọi khối xử lý. AMD trên dòng Strix Halo cho phép cắt cố định một phần RAM thành bộ nhớ đồ họa chuyên dụng qua Variable Graphics Memory, phần còn lại vẫn cho GPU mượn thêm. Trong khi đó, Intel và Qualcomm trên Windows dựa vào cơ chế quản lý bộ nhớ đồ họa của hệ điều hành để cấp phát khi cần. Chênh lệch dung lượng VRAM khả dụng cũng bắt nguồn từ đây.</p>
+<h2 id="buoc-nhay-bang-thong-qua-cac-the-he-va-cai-gia-cua-thiet-ke">Bước nhảy băng thông qua các thế hệ và cái giá của thiết kế</h2>
+<p>So với thế hệ trước, băng thông bộ nhớ hợp nhất đang tăng nhanh để gánh các mô hình AI cục bộ. Apple M5 đạt 153 GB/s (tăng gần 30% so với M4 và hơn gấp đôi M1), cấu hình tối đa 32 GB dùng chung cho CPU, GPU 10 nhân và Neural Engine 16 nhân. Lên tới M5 Pro (64 GB, 307 GB/s) và M5 Max (128 GB, 614 GB/s), băng thông tăng gấp bốn lần bản tiêu chuẩn. Ở phía Windows, AMD Ryzen AI Max+ 395 dùng bus 256-bit LPDDR5X-8000 đạt 256 GB/s, hỗ trợ tối đa 128 GB và đi kèm GPU Radeon 8060S (40 nhân đồ họa, đạt 11071.5 điểm Time Spy), còn Snapdragon X2 Elite bản 18 nhân đạt 228 GB/s với NPU 85 TOPS.</p>
+<p>Dù vậy, thiết kế mới này mang theo những đánh đổi rõ ràng về phần cứng, như phân tích chi tiết tại <a href="https://technologyspot.vn/unified-memory-architecture-apple-amd-intel/"><strong>technologyspot.vn</strong></a> về cách từng hãng cấp RAM cho GPU. Khi đặt hai chip LPDDR5X ngay trên cùng đế với compute tile và SoC tile như Intel Lunar Lake để rút ngắn đường tín hiệu và giảm điện năng, người dùng mất hoàn toàn khả năng nâng cấp RAM về sau. Muốn giữ tùy chọn thay thế, các hãng phải quay lại đặt RAM ngoài đế chip bằng chuẩn DDR5 hoặc mô-đun LPCAMM2 như trên Panther Lake. Ngoài ra, vì không có VRAM riêng, tốc độ sinh chữ của mô hình AI cục bộ vẫn bị giới hạn trực tiếp bởi tốc độ đọc trọng số từ vùng nhớ chung này.</p>
+<h2 id="nguyen-tac-kiem-tra-thong-so-truoc-khi-chon-may">Nguyên tắc kiểm tra thông số trước khi chọn máy</h2>
+<p>Để không bị đánh lừa bởi con số dung lượng RAM tổng, người dùng cần kiểm tra ba thông số cốt lõi khi so sánh giữa các nền tảng:</p>
+<ul>
+<li><strong>Độ rộng bus và tốc độ truyền (MT/s):</strong> Hai yếu tố này quyết định băng thông thực tế (ví dụ 256-bit nhân 8.000 MT/s chia 8 ra 256 GB/s), ảnh hưởng trực tiếp tới tốc độ đọc trọng số AI.</li>
+<li><strong>Cơ chế cấp phát của hệ điều hành:</strong> Kiểm tra xem nền tảng có cho phép khóa cứng dung lượng VRAM như Variable Graphics Memory của AMD hay phụ thuộc hoàn toàn vào cấp phát động.</li>
+<li><strong>Vị trí vật lý của chip nhớ:</strong> Xác định RAM hàn trên đế chip hay dùng mô-đun rời để chốt dung lượng ngay từ đầu nếu không thể nâng cấp.</li>
+</ul>
+<p>Quay lại câu hỏi về thanh RAM 32 GB ban đầu: dung lượng giống nhau nhưng cách chia vùng nhớ, độ rộng bus và cơ chế cấp phát của từng hãng mới là thứ quyết định GPU và AI trên chiếc laptop đó chạy được tới đâu.</p>
+<p class="gia">Đăng ngày 12/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../adaptive-charging-chi-hieu-qua-neu-gio-cam-sac-cua-ban-deu-dan/">Adaptive Charging chỉ hiệu quả nếu giờ cắm sạc của bạn đều đặn</a></li>
+<li><a href="../nguoi-dung-van-phong-chon-intel-n150-thay-n250-duoc-khong/">Người dùng văn phòng chọn Intel N150 thay N250 được không?</a></li>
+<li><a href="../ban-phim-usb-chi-bao-toi-da-6-phim-thuong-neu-thieu-n-key-rollover/">Bàn phím USB chỉ báo tối đa 6 phím thường nếu thiếu N-key rollover</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
