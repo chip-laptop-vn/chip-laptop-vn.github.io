@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power mode Windows 11 sẽ bị mờ nếu máy chạy plan tùy biến</title>
+<meta name="description" content="Power mode trên Windows 11 gồm ba mức Best power efficiency, Balanced và Best performance, cho phép tách riêng cấu hình khi cắm sạc (Plugged in) và khi...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/power-mode-windows-11-se-bi-mo-neu-may-chay-plan-tuy-bien/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power mode Windows 11 sẽ bị mờ nếu máy chạy plan tùy biến">
+<meta property="og:description" content="Power mode trên Windows 11 gồm ba mức Best power efficiency, Balanced và Best performance, cho phép tách riêng cấu hình khi cắm sạc (Plugged in) và khi...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/power-mode-windows-11-se-bi-mo-neu-may-chay-plan-tuy-bien/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Power mode Windows 11 sẽ bị mờ nếu máy chạy plan tùy biến", "description": "Power mode trên Windows 11 gồm ba mức Best power efficiency, Balanced và Best performance, cho phép tách riêng cấu hình khi cắm sạc (Plugged in) và khi...", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/power-mode-windows-11-se-bi-mo-neu-may-chay-plan-tuy-bien/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Nguồn và nhiệt</span></p>
+<article>
+
+
+
+
+
+<h1>Power mode Windows 11 sẽ bị mờ nếu máy chạy plan tùy biến</h1>
+<p>Power mode trên Windows 11 gồm ba mức Best power efficiency, Balanced và Best performance, cho phép tách riêng cấu hình khi cắm sạc (Plugged in) và khi chạy pin (On battery) ngay trong Settings &gt; Power &amp; battery. Nếu mục này bị mờ hoặc biến mất, nguyên nhân trực tiếp thường do hệ thống đang chạy một Power plan tùy biến (như High Performance, Power Saver hay plan của hãng sản xuất) hoặc tính năng Energy saver đang bật.</p>
+<h2 id="lop-phu-power-mode-va-nen-tang-power-plan">Lớp phủ Power mode và nền tảng Power plan</h2>
+<p>Về mặt kiến trúc quản lý năng lượng, Power mode không thay thế Power plan truyền thống trong Control Panel &gt; System and Security &gt; Power Options. Theo tài liệu kỹ thuật từ Microsoft Learn, mỗi mức Power mode thực chất là một lớp phủ (overlay) chứa các thông số điều phối năng lượng bộ xử lý, đặt chồng lên Power plan đang hoạt động.</p>
+<p>Điều này giải thích vì sao các thiết lập cơ bản như thời gian tắt màn hình, tắt ổ đĩa hay chế độ Sleep vẫn do Power plan nắm giữ. Ưu điểm của cơ chế lớp phủ là người dùng có thể chuyển đổi trạng thái hiệu năng trong vài giây mà không phải can thiệp vào từng tham số chi tiết trong Change advanced power settings.</p>
+<h2 id="ba-muc-hieu-nang-va-co-che-ap-dung">Ba mức hiệu năng và cơ chế áp dụng</h2>
+<p>Trang hỗ trợ của Microsoft phân định rõ mục tiêu của từng mức trong Settings:</p>
+<ul>
+<li><strong>Best power efficiency</strong>: Ưu tiên kéo dài thời lượng pin bằng cách hạn chế các hoạt động chạy nền, áp dụng đồng thời cho cả lúc chạy pin lẫn khi cắm sạc.</li>
+<li><strong>Balanced</strong>: Giữ thế cân bằng giữa hiệu năng xử lý và mức tiêu thụ điện năng.</li>
+<li><strong>Best performance</strong>: Đẩy hiệu năng lên ngưỡng tối đa mà hệ thống cho phép, đặt mục tiêu tiết kiệm điện xuống hàng thứ yếu.</li>
+</ul>
+<p>Ngoài giao diện người dùng, ứng dụng và driver có thể theo dõi mức hiệu năng đang có hiệu lực thông qua Effective Power Mode API (hỗ trợ từ Windows 10 phiên bản 1809). Nhờ vậy, một số phần mềm sẽ tự động điều chỉnh hành vi xử lý khi người dùng thay đổi thiết lập.</p>
+<h2 id="gioi-han-phan-cung-va-dieu-kien-hien-thi">Giới hạn phần cứng và điều kiện hiển thị</h2>
+<p>Nhược điểm lớn nhất của Power mode là tính phụ thuộc chặt chẽ vào Power plan gốc. Thanh chọn này chỉ xuất hiện khi máy đang chạy plan Balanced hoặc một plan được dựng từ Balanced. Nếu laptop đang sử dụng High Performance, Power Saver hay plan OEM Recommended, mục Power mode sẽ bị ẩn hoặc vô hiệu hóa.</p>
+<p>Bên cạnh đó, với các hệ thống chỉ chạy điện lưới và không có pin (như máy tính để bàn), Microsoft quy định từ Windows 10 phiên bản 1903 rằng thiết lập này là tùy chọn do hãng sản xuất chủ động bật và không có giá trị mặc định dựng sẵn. Do chỉ những thông số được hãng khai báo mới thay đổi, việc chuyển mức trên một số máy để bàn gần như không tạo ra khác biệt thực tế. Để xem thêm bảng đối chiếu bốn vị trí thanh trượt theo chuẩn Microsoft Learn, bạn có thể tham khảo bài phân tích tại <a href="https://technologyspot.vn/power-mode-windows-11-cach-doi-sua-loi-bi-mo/"><strong>TechnologySpot</strong></a> trước khi tinh chỉnh sâu.</p>
+<h2 id="nguyen-tac-cau-hinh-thuc-te-cho-laptop">Nguyên tắc cấu hình thực tế cho laptop</h2>
+<p>Để tránh xung đột và tận dụng đúng cơ chế tách nguồn, người dùng nên áp dụng quy trình kiểm tra nhanh:</p>
+<ul>
+<li>Mở Control Panel &gt; System and Security &gt; Power Options, đảm bảo máy đang chọn plan <strong>Balanced</strong>.</li>
+<li>Tắt <strong>Energy saver</strong> nếu muốn mở khóa lại ô chọn trong Settings &gt; Power &amp; battery.</li>
+<li>Đặt <strong>On battery</strong> ở mức Best power efficiency hoặc Balanced khi làm việc di động, còn <strong>Plugged in</strong> đặt ở Best performance cho các tác vụ nặng.</li>
+</ul>
+<p>Điểm bất tiện lớn nhất của cơ chế này là việc dễ bị vô hiệu hóa khi các phần mềm tối ưu của hãng tự động chuyển Power plan sang chế độ riêng. Cách sống chung hiệu quả nhất là giữ cố định plan Balanced làm nền trong Control Panel, sau đó chỉ thao tác chuyển đổi nhanh qua Power mode trong Settings tùy theo việc máy đang cắm sạc hay dùng pin.</p>
+<p class="gia">Đăng ngày 14/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../bo-nho-hop-nhat-bo-buoc-chep-vram-nhung-bang-thong-chia-ba-nga/">Bộ nhớ hợp nhất bỏ bước chép VRAM nhưng băng thông chia ba ngả</a></li>
+<li><a href="../adaptive-charging-chi-hieu-qua-neu-gio-cam-sac-cua-ban-deu-dan/">Adaptive Charging chỉ hiệu quả nếu giờ cắm sạc của bạn đều đặn</a></li>
+<li><a href="../nguoi-dung-van-phong-chon-intel-n150-thay-n250-duoc-khong/">Người dùng văn phòng chọn Intel N150 thay N250 được không?</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
