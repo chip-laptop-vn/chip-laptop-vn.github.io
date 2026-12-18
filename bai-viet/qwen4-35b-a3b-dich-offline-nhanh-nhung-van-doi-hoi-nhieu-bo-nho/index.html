@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen4-35B-A3B dịch offline nhanh nhưng vẫn đòi hỏi nhiều bộ nhớ</title>
+<meta name="description" content="Khi tắt Wi-Fi để dịch một bộ hợp đồng kỹ thuật dài hàng trăm trang ngay trên laptop, rào cản lớn nhất không nằm ở tốc độ gõ chữ mà ở việc mô hình có chịu...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/qwen4-35b-a3b-dich-offline-nhanh-nhung-van-doi-hoi-nhieu-bo-nho/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qwen4-35B-A3B dịch offline nhanh nhưng vẫn đòi hỏi nhiều bộ nhớ">
+<meta property="og:description" content="Khi tắt Wi-Fi để dịch một bộ hợp đồng kỹ thuật dài hàng trăm trang ngay trên laptop, rào cản lớn nhất không nằm ở tốc độ gõ chữ mà ở việc mô hình có chịu...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/qwen4-35b-a3b-dich-offline-nhanh-nhung-van-doi-hoi-nhieu-bo-nho/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Qwen4-35B-A3B dịch offline nhanh nhưng vẫn đòi hỏi nhiều bộ nhớ", "description": "Khi tắt Wi-Fi để dịch một bộ hợp đồng kỹ thuật dài hàng trăm trang ngay trên laptop, rào cản lớn nhất không nằm ở tốc độ gõ chữ mà ở việc mô hình có chịu...", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/qwen4-35b-a3b-dich-offline-nhanh-nhung-van-doi-hoi-nhieu-bo-nho/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Nguồn và nhiệt</span></p>
+<article>
+
+
+
+
+
+<h1>Qwen4-35B-A3B dịch offline nhanh nhưng vẫn đòi hỏi nhiều bộ nhớ</h1>
+<p>Khi tắt Wi-Fi để dịch một bộ hợp đồng kỹ thuật dài hàng trăm trang ngay trên laptop, rào cản lớn nhất không nằm ở tốc độ gõ chữ mà ở việc mô hình có chịu nổi dung lượng bộ nhớ hay không. Với <strong>Qwen4-35B-A3B</strong> chạy qua dự án mã nguồn mở <strong>Strata</strong>, việc dịch tiếng Việt hoàn toàn cục bộ đã khả thi trên phần cứng cá nhân. Người dùng có thể chọn một trong ba gói dung lượng <strong>11,49 GB</strong>, <strong>22,64 GB</strong> hoặc <strong>28,08 GB</strong>, tương ứng cho các mức card đồ họa <strong>12 GiB</strong>, <strong>24 GiB</strong> và <strong>32 GiB</strong>.</p>
+<p>Về hiệu năng thực tế, báo cáo thử nghiệm trên <strong>Intel Arc B390</strong> (12 nhân Xe3 Panther Lake iGPU, 96 shader, đạt 122 TOPS INT8, Fire Strike 16722.5 và Time Spy 6627) ghi nhận tốc độ sinh chữ đạt <strong>30,80 token/giây</strong>. Toàn bộ quá trình xử lý diễn ra bên trong bộ nhớ máy, không cần tài khoản và văn bản không rời khỏi thiết bị.</p>
+<h2 id="khac-biet-giua-the-he-qwen4-va-cac-mo-hinh-dich-cu">Khác biệt giữa thế hệ Qwen4 và các mô hình dịch cũ</h2>
+<p>Trước khi Qwen4-35B-A3B ra mắt đầu tháng 12/2026 dưới giấy phép Apache 2.0, người dùng muốn chạy AI dịch thuật cục bộ thường rơi vào thế kẹt. Các mô hình nhỏ chạy nhanh nhưng cửa sổ ngữ cảnh ngắn, buộc phải cắt nhỏ tài liệu khiến thuật ngữ dịch mỗi đoạn một kiểu. Ngược lại, các mô hình lớn lại vượt quá khả năng chứa của bộ nhớ laptop.</p>
+<p>Qwen4-35B-A3B giải quyết bài toán này nhờ kiến trúc lai giữa attention tuyến tính và attention thưa (gồm 30 lớp Gated DeltaNet và 10 lớp attention thưa). Thiết kế này giúp mô hình giữ được cửa sổ ngữ cảnh gốc lên tới <strong>1.048.576 token</strong> với bộ đệm nhỏ, đồng thời tích hợp bộ mã hóa thị giác để đọc trực tiếp ảnh chụp tài liệu. Nhờ nạp trọn bộ hồ sơ vào một phiên duy nhất, tính đồng bộ thuật ngữ từ trang đầu đến trang cuối được duy trì ổn định.</p>
+<p>So với thế hệ trước là Qwen3 vốn được xác nhận hỗ trợ 119 ngôn ngữ và phương ngữ (trong đó có tiếng Việt), Qwen4-35B-A3B mang lại bước tiến rõ rệt về khả năng xử lý tài liệu dài. Tuy nhiên, theo ghi nhận tổng hợp từ <a href="https://technologyspot.vn/ai-dich-tieng-viet-qwen4-strata-laptop/"><strong>TechnologySpot</strong></a>, thẻ mô hình của Qwen4 hiện chưa công bố bảng điểm dịch riêng cho tiếng Việt mà chủ yếu tập trung vào lập trình và tác tử. Do đó, chất lượng dịch thuật thực tế vẫn cần từng đơn vị tự kiểm chứng trên bộ tài liệu chuyên ngành của mình.</p>
+<h2 id="co-che-moe-3-ty-tham-so-kich-hoat-va-nhuoc-diem-luu-tru">Cơ chế MoE 3 tỷ tham số kích hoạt và nhược điểm lưu trữ</h2>
+<p>Điểm đáng chú ý của Qwen4-35B-A3B nằm ở kiến trúc hỗn hợp chuyên gia (MoE). Dù tổng tham số mô hình ngôn ngữ là 35 tỷ, mỗi lớp có 256 chuyên gia nhưng mỗi lượt tính toán chỉ gọi 8 chuyên gia định tuyến và 1 chuyên gia dùng chung. Nhờ vậy, khối lượng tính toán cho mỗi token chỉ tương đương một mô hình <strong>3 tỷ tham số</strong>, giải thích vì sao iGPU như Arc B390 vẫn đạt được tốc độ hơn 30 token/giây.</p>
+<p>Tuy nhiên, đây cũng là nơi phát sinh nhược điểm lớn nhất: <strong>nhẹ ở khâu tính nhưng nặng ở khâu lưu</strong>. Việc chỉ kích hoạt 3 tỷ tham số không làm giảm dung lượng trọng số cần lưu trữ. Toàn bộ 256 chuyên gia cùng bảng n-gram embedding 20 tỷ tham số và mô-đun dự đoán đa token (MTP) 2 tỷ tham số vẫn phải nằm sẵn trong hệ thống. Engine của Strata ưu tiên giữ phần chuyên gia vừa khít VRAM trên GPU, phần còn lại đẩy sang RAM để CPU tính. Nếu RAM cũng thiếu, dữ liệu bị ép đọc thẳng từ SSD, khiến tốc độ sinh chữ sụt giảm nghiêm trọng.</p>
+<h2 id="nguyen-tac-chon-goi-strata-theo-cau-hinh-laptop">Nguyên tắc chọn gói Strata theo cấu hình laptop</h2>
+<p>Để tránh tình trạng nghẽn cổ chai khi dịch tài liệu dài offline, người dùng nên áp dụng nguyên tắc phân bổ bộ nhớ sau:</p>
+<ul>
+<li><strong>Máy có GPU 12 GiB:</strong> Chọn gói <strong>11,49 GB</strong> để toàn bộ trọng số ưu tiên nằm gọn trong VRAM, hạn chế tối đa việc tràn sang RAM.</li>
+<li><strong>Máy có GPU 24 GiB hoặc 32 GiB:</strong> Lần lượt sử dụng gói <strong>22,64 GB</strong> và <strong>28,08 GB</strong> nhằm giữ độ chi tiết cao nhất cho thuật ngữ chuyên ngành.</li>
+<li><strong>Tối ưu ngữ cảnh:</strong> Luôn nạp cả tệp tài liệu vào cùng một phiên thay vì chia nhỏ, tận dụng tối đa cửa sổ 1.048.576 token để khóa chặt tính nhất quán.</li>
+</ul>
+<p>Qwen4-35B-A3B qua Strata đáng dùng nếu laptop của bạn đủ bộ nhớ chứa trọn gói mô hình.</p>
+<p class="gia">Đăng ngày 18/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../chay-d5-render-tren-laptop-van-nghen-neu-thieu-6gb-vram-va-rtx-3060/">Chạy D5 Render trên laptop vẫn nghẽn nếu thiếu 6GB VRAM và RTX 3060</a></li>
+<li><a href="../valorant-bao-loi-van-9001-van-9003-la-do-bios-chua-bat-bao-mat/">Valorant báo lỗi VAN 9001, VAN 9003 là do BIOS chưa bật bảo mật</a></li>
+<li><a href="../nguoi-choi-game-tren-laptop-intel-arc-can-40-fps-goc-de-bat-xess-2/">Người chơi game trên laptop Intel Arc cần 40 FPS gốc để bật XeSS 2</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
