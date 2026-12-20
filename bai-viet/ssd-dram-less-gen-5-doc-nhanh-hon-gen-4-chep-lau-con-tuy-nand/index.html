@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSD DRAM-less Gen 5 đọc nhanh hơn Gen 4, chép lâu còn tùy NAND</title>
+<meta name="description" content="SSD DRAM-less thế hệ mới nâng mạnh tốc độ tuần tự dù bỏ chip DRAM riêng, nhưng tốc độ chép tệp lớn vẫn chịu giới hạn khi vùng ghi nhanh pSLC cạn. Muốn...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/ssd-dram-less-gen-5-doc-nhanh-hon-gen-4-chep-lau-con-tuy-nand/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="SSD DRAM-less Gen 5 đọc nhanh hơn Gen 4, chép lâu còn tùy NAND">
+<meta property="og:description" content="SSD DRAM-less thế hệ mới nâng mạnh tốc độ tuần tự dù bỏ chip DRAM riêng, nhưng tốc độ chép tệp lớn vẫn chịu giới hạn khi vùng ghi nhanh pSLC cạn. Muốn...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/ssd-dram-less-gen-5-doc-nhanh-hon-gen-4-chep-lau-con-tuy-nand/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SSD DRAM-less Gen 5 đọc nhanh hơn Gen 4, chép lâu còn tùy NAND", "description": "SSD DRAM-less thế hệ mới nâng mạnh tốc độ tuần tự dù bỏ chip DRAM riêng, nhưng tốc độ chép tệp lớn vẫn chịu giới hạn khi vùng ghi nhanh pSLC cạn. Muốn...", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/ssd-dram-less-gen-5-doc-nhanh-hon-gen-4-chep-lau-con-tuy-nand/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Nguồn và nhiệt</span></p>
+<article>
+
+
+
+
+
+<h1>SSD DRAM-less Gen 5 đọc nhanh hơn Gen 4, chép lâu còn tùy NAND</h1>
+<p>SSD DRAM-less thế hệ mới nâng mạnh tốc độ tuần tự dù bỏ chip DRAM riêng, nhưng tốc độ chép tệp lớn vẫn chịu giới hạn khi vùng ghi nhanh pSLC cạn. Muốn biết ổ trong laptop có thuộc nhóm này, hãy lấy đúng mã model rồi tra thông số DRAM của hãng. Chỉ nhìn dung lượng và dòng PCIe NVMe là chưa đủ.</p>
+<p><strong>HMB cho phép SSD mượn một phần RAM hệ thống để giữ bảng ánh xạ địa chỉ dữ liệu</strong>. Trường HMPRE khác 0 xác nhận ổ hỗ trợ HMB; kết luận về DRAM vẫn cần đối chiếu tài liệu sản phẩm. Phần RAM được mượn phục vụ quản lý địa chỉ, không thay thế vùng pSLC dùng để ghi nhanh.</p>
+<p>Với chép tệp lớn, giới hạn thực tế xuất hiện sau khi pSLC đầy: bài gốc nêu Crucial P310 2TB còn khoảng <strong>336 MB/s</strong>, trong khi Corsair MP600 Mini 1TB khoảng <strong>800 MB/s</strong>. Đây là nhược điểm cần tính đến nếu thường xuyên chuyển dữ liệu dung lượng lớn. Tốc độ tối đa không mô tả toàn bộ quá trình chép.</p>
+<h2 id="tu-gen-4-len-gen-5-con-so-nao-thuc-su-thay-doi">Từ Gen 4 lên Gen 5, con số nào thực sự thay đổi</h2>
+<p>Ở thế hệ PCIe 4.0, Phison E21T công bố mức đọc tuần tự tối đa 5.000 MB/s; E27T nâng lên 7.400 MB/s. Sang PCIe 5.0, E31T đạt 10.600 MB/s, đồng thời chuyển từ tiến trình 12nm của E27T xuống 7nm. Thiết kế không DRAM vì thế vẫn tiếp tục tăng giới hạn hiệu năng qua các thế hệ.</p>
+<p>Tuy nhiên, đây là thông số bộ điều khiển. Ổ hoàn chỉnh còn phụ thuộc cấu hình NAND. Ngay cấu hình mẫu E31T trong bài gốc, bản 512GB ghi 6.000 MB/s, thấp hơn mức 8.300 MB/s của bản 1TB do dung lượng nhỏ có ít chip NAND làm việc song song hơn.</p>
+<p>Đổi sang Gen 5 có ý nghĩa khi tác vụ cần băng thông tuần tự cao. Riêng chép kéo dài, cần xem thêm tốc độ sau bộ đệm trước khi quyết định nâng cấp.</p>
+<h2 id="hmb-ho-tro-anh-xa-pslc-quyet-dinh-pha-ghi-nhanh">HMB hỗ trợ ánh xạ, pSLC quyết định pha ghi nhanh</h2>
+<p>DRAM riêng và HMB đều liên quan đến việc lưu bảng ánh xạ địa chỉ trong thiết kế được đề cập. HMB đặt phần bộ nhớ này trên RAM laptop. Ví dụ, HMPRE bằng 16384 tương ứng 64 MB theo đơn vị 4KB của trường thông số; đó không phải mức cấp phát cố định cho mọi SSD.</p>
+<p>Đối chiếu hai ổ dùng E27T trong bài <a href="https://technologyspot.vn/ssd-dram-less-nhan-biet-hmb-chep-tep-lon/"><strong>TechnologySpot</strong></a> cho thấy vì sao chỉ tra tên bộ điều khiển chưa đủ: P310 dùng QLC của Micron, còn MP600 Mini bản 2024 dùng TLC của Kioxia. Loại NAND, dung lượng và firmware cùng chi phối tốc độ ghi kéo dài.</p>
+<p>Khi vùng pSLC cạn, lợi thế của pha ghi nhanh không còn duy trì như lúc đầu. Vì vậy, không nên quy toàn bộ mức tụt tốc cho việc thiếu DRAM, cũng không nên mặc định HMB sẽ giữ tốc độ ghi ở mức công bố.</p>
+<h2 id="kiem-dung-phien-ban-truoc-khi-so-the-he">Kiểm đúng phiên bản trước khi so thế hệ</h2>
+<p>Một checklist hữu ích khi xem cấu hình laptop hoặc chọn ổ thay thế:</p>
+<ul>
+<li>Lấy mã ổ trong Device Manager &gt; Disk drives; dùng CrystalDiskInfo để ghi thêm firmware.</li>
+<li>Tra đúng dung lượng và phiên bản sản phẩm, vì cùng tên thương mại chưa chắc dùng cùng bộ điều khiển.</li>
+<li>Tách riêng tốc độ tối đa và tốc độ ghi sau pSLC khi đọc đánh giá.</li>
+<li>Nếu ưu tiên chép tệp lớn, xem số đo ghi kéo dài trước nhãn Gen 4 hay Gen 5.</li>
+</ul>
+<p>Với ổ OEM khó tra, HMPRE là dữ kiện bổ sung, chưa đủ để tự kết luận ổ không có DRAM. Hãy mở Device Manager ngay, chép nguyên mã SSD đang lắp vào ghi chú cấu hình trước khi đối chiếu bất kỳ kết quả thử nghiệm nào.</p>
+<p class="gia">Đăng ngày 20/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../qwen4-35b-a3b-dich-offline-nhanh-nhung-van-doi-hoi-nhieu-bo-nho/">Qwen4-35B-A3B dịch offline nhanh nhưng vẫn đòi hỏi nhiều bộ nhớ</a></li>
+<li><a href="../chay-d5-render-tren-laptop-van-nghen-neu-thieu-6gb-vram-va-rtx-3060/">Chạy D5 Render trên laptop vẫn nghẽn nếu thiếu 6GB VRAM và RTX 3060</a></li>
+<li><a href="../valorant-bao-loi-van-9001-van-9003-la-do-bios-chua-bat-bao-mat/">Valorant báo lỗi VAN 9001, VAN 9003 là do BIOS chưa bật bảo mật</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
