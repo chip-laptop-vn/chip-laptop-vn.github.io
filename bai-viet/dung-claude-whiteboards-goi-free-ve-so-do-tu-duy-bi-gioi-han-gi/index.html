@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dùng Claude Whiteboards gói Free vẽ sơ đồ tư duy bị giới hạn gì?</title>
+<meta name="description" content="Claude Whiteboards giải quyết trực tiếp nhu cầu phác thảo sơ đồ tư duy ngay trong giao diện hội thoại mà không cần chuyển sang công cụ vẽ rời. Kể từ ngày...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/dung-claude-whiteboards-goi-free-ve-so-do-tu-duy-bi-gioi-han-gi/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dùng Claude Whiteboards gói Free vẽ sơ đồ tư duy bị giới hạn gì?">
+<meta property="og:description" content="Claude Whiteboards giải quyết trực tiếp nhu cầu phác thảo sơ đồ tư duy ngay trong giao diện hội thoại mà không cần chuyển sang công cụ vẽ rời. Kể từ ngày...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/dung-claude-whiteboards-goi-free-ve-so-do-tu-duy-bi-gioi-han-gi/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Dùng Claude Whiteboards gói Free vẽ sơ đồ tư duy bị giới hạn gì?", "description": "Claude Whiteboards giải quyết trực tiếp nhu cầu phác thảo sơ đồ tư duy ngay trong giao diện hội thoại mà không cần chuyển sang công cụ vẽ rời. Kể từ ngày...", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/dung-claude-whiteboards-goi-free-ve-so-do-tu-duy-bi-gioi-han-gi/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Nguồn và nhiệt</span></p>
+<article>
+
+
+
+
+
+<h1>Dùng Claude Whiteboards gói Free vẽ sơ đồ tư duy bị giới hạn gì?</h1>
+<p>Claude Whiteboards giải quyết trực tiếp nhu cầu phác thảo sơ đồ tư duy ngay trong giao diện hội thoại mà không cần chuyển sang công cụ vẽ rời. Kể từ ngày 17/12/2026, Anthropic mở tính năng này cho toàn bộ các gói, bao gồm cả tài khoản Free, cho phép tạo bảng từ mô tả văn bản hoặc giọng nói và xuất ra ảnh PNG.</p>
+<p>Tuy nhiên, người dùng miễn phí không có toàn quyền như các gói trả phí. Bảng trắng trên gói Free luôn ở trạng thái riêng tư, không thể chia sẻ qua đường dẫn hay lời mời, đồng thời mọi thao tác chỉnh sửa trên bảng đều trừ trực tiếp vào hạn mức sử dụng theo chu kỳ 5 giờ và theo tuần.</p>
+<p>Về mặt kiến trúc, mỗi bảng trắng thực chất là một artifact—tức thành phần dữ liệu được tách riêng khỏi luồng hội thoại để lưu trữ độc lập trong mục Artifacts. Nhờ cơ chế này, người dùng có thể đóng khung chat mà vẫn mở lại được sơ đồ để sắp xếp lại các khối, mũi tên và nhóm ý bằng tay.</p>
+<h2 id="khoi-tao-bang-trang-tu-khung-chat-va-thu-vien-mau">Khởi tạo bảng trắng từ khung chat và thư viện mẫu</h2>
+<p>Tác vụ đầu tiên là gọi đúng giao diện bảng vẽ, vốn phụ thuộc vào một thiết lập hệ thống thường bị bỏ qua. Trước khi ra lệnh, người dùng cần vào `Settings &gt; Capabilities` và bật mục <strong>Cloud code execution and file creation</strong> (hoặc <strong>Create and edit files</strong> trên giao diện mới). Nếu công tắc này tắt, Claude chỉ trả về văn bản thuần túy thay vì dựng artifact.</p>
+<p>Khi quyền tạo tệp đã mở, có ba hướng để khởi tạo bảng:</p>
+<ul>
+<li><strong>Từ khung chat:</strong> Nhập yêu cầu có từ khóa `whiteboard` (ví dụ: <em>Tạo một whiteboard để lập kế hoạch ra mắt sản phẩm</em>). Nếu Claude chỉ xuất danh sách gạch đầu dòng, hãy gửi tiếp lệnh <em>Đưa nội dung này lên whiteboard</em>.</li>
+<li><strong>Từ thư viện:</strong> Mở tab `Artifacts` (hoặc `Your library &gt; Artifacts` trên tài khoản cá nhân) và chọn mẫu `Whiteboard`.</li>
+<li><strong>Từ ô nhập liệu:</strong> Bấm `Output` ngay trong khung soạn thảo và chọn mẫu bảng.</li>
+</ul>
+<h2 id="ve-so-do-tu-duy-va-xuat-anh-png-da-nen-tang">Vẽ sơ đồ tư duy và xuất ảnh PNG đa nền tảng</h2>
+<p>Trong quá trình xử lý tác vụ, Claude đóng vai trò hệ thống phân rã ngữ nghĩa: tiếp nhận đoạn mô tả, tách thành các nút thông tin, gom nhóm và nối mũi tên logic. Sau khi bảng hình thành, người dùng có thể kéo thả thủ công để tinh chỉnh bố cục trước khi xuất thành tệp ảnh PNG.</p>
+<p>Điểm cần lưu ý nằm ở sự khác biệt giữa các nền tảng thực thi. Theo ghi nhận từ <a href="https://technologyspot.vn/claude-whiteboards-cach-ve-so-do-tu-duy/"><strong>TechnologySpot</strong></a>, nút <strong>Ask Claude</strong> trên thanh công cụ của bảng chỉ xuất hiện ở phiên bản web (gồm cả trình duyệt di động) và ứng dụng Claude Desktop. Trên ứng dụng điện thoại, nút này bị lược bỏ, buộc người dùng phải quay lại khung chat để ra lệnh chỉnh sửa.</p>
+<p>Ngoài ra, do Anthropic triển khai tính năng theo từng đợt, một số tài khoản có thể chưa thấy mục Whiteboard dù đã bật đủ quyền. Cách xử lý thực tế là cập nhật ứng dụng lên bản mới nhất, kiểm tra lại trên trình duyệt web và chờ hệ thống đồng bộ.</p>
+<h2 id="gioi-han-goi-free-va-phan-bo-mo-hinh">Giới hạn gói Free và phân bổ mô hình</h2>
+<p>Rào cản lớn nhất của gói Free nằm ở tài nguyên tính toán và mô hình AI đứng sau. Dựa trên bảng giá của Claude, tài khoản miễn phí chỉ được cấp quyền chạy <strong>Sonnet</strong> và <strong>Haiku</strong>; mô hình <strong>Opus</strong> chỉ mở từ gói Pro trở lên. Do đó, các nhận định cho rằng gói Free có thể dùng Opus để dựng sơ đồ tư duy là không chính xác.</p>
+<p>Bên cạnh việc không công bố số lượng bảng hay số câu lệnh tối đa, Anthropic gộp chung thao tác trên bảng trắng vào quỹ hạn mức 5 giờ và theo tuần. Với các sơ đồ phức tạp cần chỉnh sửa nhiều vòng bằng câu lệnh, tài khoản miễn phí sẽ chạm ngưỡng giới hạn khá nhanh, đặc biệt khi không có tùy chọn chia sẻ bảng để phối hợp nhóm.</p>
+<p>Claude Whiteboards phù hợp làm không gian phác thảo nhanh ý tưởng cá nhân ngay trong lúc trao đổi với AI, nhưng vẫn đứng sau các phần mềm bảng trắng chuyên dụng về khả năng cộng tác và tính ổn định hạn mức ở cấp độ miễn phí.</p>
+<p class="gia">Đăng ngày 28/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../loi-no-bootable-device-do-sai-thiet-lap-bios-de-xu-ly-hon-hong-ssd/">Lỗi No Bootable Device do sai thiết lập BIOS dễ xử lý hơn hỏng SSD</a></li>
+<li><a href="../laptop-mong-nhe-de-vong-khi-cam-mot-goc-nhung-chua-chac-la-loi/">Laptop mỏng nhẹ dễ võng khi cầm một góc nhưng chưa chắc là lỗi</a></li>
+<li><a href="../hai-man-4k-60hz-va-o-ssd-6-200-mb-s-du-lam-nghen-dock-usb4-80gbps/">Hai màn 4K 60Hz và ổ SSD 6.200 MB/s đủ làm nghẽn dock USB4 80Gbps</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
