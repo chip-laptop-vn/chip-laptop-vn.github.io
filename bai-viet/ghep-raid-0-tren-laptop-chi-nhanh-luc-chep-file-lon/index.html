@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghép RAID 0 trên laptop chỉ nhanh lúc chép file lớn</title>
+<meta name="description" content="Ghép hai ổ SSD thành RAID 0 trên laptop chỉ giúp tăng mạnh tốc độ đọc ghi tuần tự với các tệp tin dung lượng lớn, còn tốc độ mở ứng dụng hay vào game gần...">
+<link rel="canonical" href="https://chip-laptop-vn.github.io/bai-viet/ghep-raid-0-tren-laptop-chi-nhanh-luc-chep-file-lon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=a7b31697">
+<!--seo-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ghép RAID 0 trên laptop chỉ nhanh lúc chép file lớn">
+<meta property="og:description" content="Ghép hai ổ SSD thành RAID 0 trên laptop chỉ giúp tăng mạnh tốc độ đọc ghi tuần tự với các tệp tin dung lượng lớn, còn tốc độ mở ứng dụng hay vào game gần...">
+<meta property="og:url" content="https://chip-laptop-vn.github.io/bai-viet/ghep-raid-0-tren-laptop-chi-nhanh-luc-chep-file-lon/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Ghi chép chip laptop">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Ghép RAID 0 trên laptop chỉ nhanh lúc chép file lớn", "description": "Ghép hai ổ SSD thành RAID 0 trên laptop chỉ giúp tăng mạnh tốc độ đọc ghi tuần tự với các tệp tin dung lượng lớn, còn tốc độ mở ứng dụng hay vào game gần...", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "vi", "mainEntityOfPage": "https://chip-laptop-vn.github.io/bai-viet/ghep-raid-0-tren-laptop-chi-nhanh-luc-chep-file-lon/", "author": {"@type": "Organization", "name": "Ghi chép chip laptop"}, "publisher": {"@type": "Organization", "name": "Ghi chép chip laptop"}}</script>
+<!--/seo-->
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><span class="mark" aria-hidden="true">C</span><span class="bn">Ghi chép chip laptop</span><span class="tag">Nhật ký kỹ thuật của Quân</span></a><nav class="nav" aria-label="Chính"><a href="../../">Trang chủ</a><a href="../../#chu-de-ket-noi">Kết nối</a><a href="../../#chu-de-nguon-nhiet">Nguồn và nhiệt</a><a href="../../#chu-de-ai-cuc-bo">AI cục bộ</a><a href="../../#ve-blog">Về blog</a></nav></div></header>
+<div class="wrap lay"><main id="main" class="col post">
+<p class="crumb"><a href="../../">Trang chủ</a><span aria-hidden="true"> / </span><span>Nguồn và nhiệt</span></p>
+<article>
+
+
+
+
+
+<h1>Ghép RAID 0 trên laptop chỉ nhanh lúc chép file lớn</h1>
+<p>Ghép hai ổ SSD thành RAID 0 trên laptop chỉ giúp tăng mạnh tốc độ đọc ghi tuần tự với các tệp tin dung lượng lớn, còn tốc độ mở ứng dụng hay vào game gần như đứng yên. Đổi lại, cấu trúc này loại bỏ hoàn toàn khả năng dự phòng nên chỉ cần một ổ gặp sự cố, toàn bộ dữ liệu trên cả hai ổ sẽ mất trắng.</p>
+<h2 id="bo-dieu-khien-va-co-che-chia-dai">Bộ điều khiển và cơ chế chia dải</h2>
+<p>RAID 0 vận hành theo cơ chế striping (chia dải), trong đó bộ điều khiển cắt dữ liệu thành các khối bằng nhau rồi ghi luân phiên lên hai ổ đĩa. Theo tài liệu Intel Rapid Storage Technology (RST), mức kích thước khối (strip size) mặc định là 128 KB, còn hướng dẫn ThinkPad P1 Gen 8 của Lenovo liệt kê các mức tùy chọn từ 4 KB đến 128 KB.</p>
+<p>Cơ chế này lý giải trực tiếp sự chênh lệch hiệu năng. Với mức mặc định 128 KB, một tệp 1 MB được chia thành 8 khối, mỗi ổ giữ 4 khối nên cả hai ổ có thể đọc ghi song song. Ngược lại, một tệp 4 KB nằm gọn trong một khối duy nhất, chỉ một ổ xử lý còn ổ kia hoàn toàn nhàn rỗi.</p>
+<h2 id="toc-do-doc-ghi-tren-hai-o-ssd-nvme">Tốc độ đọc ghi trên hai ổ SSD NVMe</h2>
+<p>Số liệu đo đạc từ trang Funky Kit trên hệ thống dùng hai ổ SSD NVMe PCIe 4.0 dung lượng 2 TB cho thấy sự phân hóa rất rõ giữa hai kiểu truy cập:</p>
+<ul>
+<li><strong>Đọc tuần tự (SEQ1M Q8T1):</strong> tăng từ 7.430 MB/s lên 12.818 MB/s (tăng khoảng 73%).</li>
+<li><strong>Ghi tuần tự (SEQ1M Q8T1):</strong> tăng từ 6.583 MB/s lên 12.340 MB/s (tăng khoảng 87%).</li>
+<li><strong>Đọc ngẫu nhiên 4 KB (Q1T1):</strong> giảm nhẹ từ 74 MB/s xuống 71 MB/s, gần như không đổi.</li>
+<li><strong>Ghi ngẫu nhiên 4 KB (Q1T1):</strong> giảm từ 257 MB/s xuống 244 MB/s (giảm khoảng 5%).</li>
+<li><strong>Điểm mô phỏng thực tế:</strong> PCMark 10 Full System Drive tăng từ 3.118 lên 3.294 điểm và 3DMark Storage Benchmark tăng từ 3.361 lên 3.569 điểm (cùng tăng khoảng 6%).</li>
+</ul>
+<p>Đáng chú ý, khi dồn nhiều lệnh đọc ngẫu nhiên cùng lúc, cấu hình ghép đôi lại chậm hơn ổ đơn, tụt từ 4.407 MB/s xuống 2.833 MB/s do giới hạn xử lý của bộ điều khiển RAID. Thử nghiệm khởi động Windows của Tom&#x27;s Hardware trước đây cũng cho thấy khoảng cách giữa các cấu hình chỉ là 1,1 giây, vì quá trình này phụ thuộc vào độ trễ, vi xử lý và driver hơn là băng thông đỉnh.</p>
+<h2 id="lan-pcie-va-gioi-han-bang-thong">Làn PCIe và giới hạn băng thông</h2>
+<p>Ngay cả khi ghép hai ổ tốc độ cao, tổng băng thông thực tế vẫn bị chặn bởi đường truyền dữ liệu về vi xử lý. Mỗi ổ SSD NVMe thường sử dụng 4 làn PCIe; với tín hiệu 16 GT/s mỗi làn và mã hóa 128b/130b, băng thông lý thuyết của 4 làn PCIe 4.0 đạt khoảng 7,9 GB/s mỗi chiều và PCIe 5.0 đạt khoảng 15,8 GB/s. Hiệu suất thực tế luôn thấp hơn mức này do phải gánh thêm phần dữ liệu điều khiển đi kèm.</p>
+<h2 id="rui-ro-du-lieu-va-nguyen-tac-chon-cau-hinh">Rủi ro dữ liệu và nguyên tắc chọn cấu hình</h2>
+<p>Nhược điểm lớn nhất của RAID 0 nằm ở việc hệ thống không lưu bất kỳ bản sao hay thông tin khôi phục nào. Theo phân tích từ <a href="https://technologyspot.vn/raid-0-tren-laptop-hai-o-ssd-rui-ro-mat-du-lieu/"><strong>TechnologySpot</strong></a>, Windows chỉ nhận diện một ổ đĩa duy nhất với dung lượng bằng hai lần ổ nhỏ hơn, đồng nghĩa rủi ro hỏng hóc tăng gấp đôi vì một ổ lỗi sẽ kéo sập toàn bộ mảng.</p>
+<p>Nếu laptop có hai khe M.2, nguyên tắc an toàn cho phần lớn nhu cầu là chạy hai ổ độc lập: một ổ chứa hệ điều hành và phần mềm, ổ còn lại lưu trữ dữ liệu cá nhân hoặc dự án. Chỉ nên cân nhắc RAID 0 khi công việc đòi hỏi đọc ghi liên tục các tệp video hoặc dữ liệu thô dung lượng lớn và bạn đã thiết lập sẵn lịch sao lưu tự động sang ổ ngoài.</p>
+<p>Với người dùng phổ thông và game thủ, chạy hai ổ SSD độc lập luôn là lựa chọn hợp lý hơn.</p>
+<p class="gia">Đăng ngày 30/12/2026</p>
+</article>
+<!--related-->
+<aside class="lq">
+<h2 class="lq-t">Bài cùng chủ đề</h2>
+<ul>
+<li><a href="../dung-claude-whiteboards-goi-free-ve-so-do-tu-duy-bi-gioi-han-gi/">Dùng Claude Whiteboards gói Free vẽ sơ đồ tư duy bị giới hạn gì?</a></li>
+<li><a href="../loi-no-bootable-device-do-sai-thiet-lap-bios-de-xu-ly-hon-hong-ssd/">Lỗi No Bootable Device do sai thiết lập BIOS dễ xử lý hơn hỏng SSD</a></li>
+<li><a href="../laptop-mong-nhe-de-vong-khi-cam-mot-goc-nhung-chua-chac-la-loi/">Laptop mỏng nhẹ dễ võng khi cầm một góc nhưng chưa chắc là lỗi</a></li>
+</ul>
+</aside>
+<!--/related-->
+</main>
+<aside class="side"><section class="w w-about"><span class="av" aria-hidden="true">Q</span><div><h2 class="w-t">Quân</h2><p>Mình ghi lại cách đọc thông số chip, nguồn và AI cục bộ trên laptop đời 2025 và 2026.</p><a class="more" href="../../#ve-blog">Về blog</a></div></section><section class="w w-cats"><h2 class="w-t">Chủ đề</h2><ul><li><a href="../../#chu-de-ket-noi"><span>Kết nối</span></a></li><li><a href="../../#chu-de-nguon-nhiet"><span>Nguồn và nhiệt</span></a></li><li><a href="../../#chu-de-ai-cuc-bo"><span>AI cục bộ</span></a></li></ul></section></aside></div>
+<footer class="foot"><div class="wrap fo"><p class="fn">Ghi chép chip laptop</p><p>Nhật ký kỹ thuật cá nhân của Quân về laptop đời 2025 và 2026.</p><p class="sm">Năm 2026. Nội dung viết lại từ tài liệu công khai của hãng.</p></div></footer>
+</body>
+</html>
